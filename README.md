@@ -1,0 +1,193 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="BeatAPI Official Hosted MCP Server" width="100%" />
+</p>
+
+# BeatAPI MCP — Official Hosted Remote MCP Server
+
+> **Connect Claude Code, Codex, Cursor, Gemini CLI, Antigravity, OpenCode, VS Code, or any Streamable HTTP MCP client to [`https://beatapi.io/mcp`](https://beatapi.io/mcp) in 30 seconds** — zero local install required. One API key unlocks **70+ text, image, video, and music AI models**, **social media data** (Xiaohongshu, Douyin, TikTok, Bilibili, Weibo, X, Instagram, YouTube), **SEO data**, and **live web search, reading, site mapping, and deep research**.
+
+[![CI](https://github.com/BeatAPI/beatapi-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/beatapi-mcp/actions/workflows/ci.yml)
+[![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-io.github.BeatAPI%2Fbeatapi--mcp-6366f1?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.BeatAPI%2Fbeatapi-mcp)
+[![Hosted MCP](https://img.shields.io/badge/Hosted%20MCP-beatapi.io%2Fmcp-1258ff?style=flat-square)](https://beatapi.io/mcp)
+[![Docs](https://img.shields.io/badge/Setup%20Guide-docs.beatapi.io-0ea5e9?style=flat-square)](https://docs.beatapi.io/integrations/mcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
+
+- **Official Website:** [beatapi.io](https://beatapi.io)
+- **Full MCP Setup Guide:** [docs.beatapi.io/integrations/mcp](https://docs.beatapi.io/integrations/mcp)
+- **Model Catalogue & Live Pricing:** [beatapi.io/models](https://beatapi.io/models) · [beatapi.io/pricing](https://beatapi.io/pricing)
+- **Create an API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys)
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+  A["Claude Code / Codex / Cursor / VS Code / Gemini CLI"] -->|"Streamable HTTP + Bearer Key"| B["https://beatapi.io/mcp"]
+  B -->|"capabilities_search / inspect ($0)"| C["BeatAPI Capability Catalogue"]
+  B -->|"capabilities_run (Idempotency-Key)"| D["70+ AI Models · Social Data · SEO Data"]
+  B -->|"web_search / read / map / research"| E["Live Web Search & Citation Pipeline"]
+  D -->|"Failed / Moderated"| F["$0 Charged · Automatic Refund"]
+```
+
+---
+
+## The 7 Hosted Tools at `https://beatapi.io/mcp`
+
+| Tool | Cost | What It Does |
+| --- | --- | --- |
+| `capabilities_search` | **Free (`$0`)** | Search BeatAPI in Chinese or English for social media data (Xiaohongshu, Douyin, TikTok, Bilibili, Weibo, X, Instagram, YouTube), SEO data, 70+ AI models, and media workflows. |
+| `capabilities_inspect` | **Free (`$0`)** | Inspect exact input schema, required fields, single-call price, and sync/async execution mode before spending balance. |
+| `capabilities_run` | **Pay-as-you-go** | Run any inspected capability with built-in `idempotency_key` retry safety, async task polling, preview-first output, and **free full-result retrieval within 1 hour**. |
+| `web_search` | **Pay per call** | Live web, news, images, videos, scholar, patents, shopping, and places search with region/language and domain filters. |
+| `web_read` | **Pay per page read** | Fetch up to 10 public web pages as clean Markdown or plain text (`$0` charged if no page could be read). |
+| `web_map` | **Pay per URL** | Discover internal URLs or read `sitemap.xml` on any site with path regex filters before reading. |
+| `web_research` | **Pay per call** | Multi-source live web research (with optional X posts via `include_x: true`) returning cited sources (`$0` if failed). |
+
+---
+
+## Quick Start (30 Seconds, Zero Local Install)
+
+Every Streamable HTTP MCP client needs only two values:
+
+- **Server URL:** `https://beatapi.io/mcp`
+- **Authorization Header:** `Authorization: Bearer sk-YOUR-BEATAPI-KEY` (create one at [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys))
+
+### Claude Code
+
+```bash
+claude mcp add --transport http beatapi https://beatapi.io/mcp \
+  --header "Authorization: Bearer sk-YOUR-BEATAPI-KEY"
+```
+
+### Cursor (`~/.cursor/mcp.json`)
+
+```json
+{
+  "mcpServers": {
+    "beatapi": {
+      "url": "https://beatapi.io/mcp",
+      "headers": {
+        "Authorization": "Bearer sk-YOUR-BEATAPI-KEY"
+      }
+    }
+  }
+}
+```
+
+### Codex (`~/.codex/config.toml`)
+
+```toml
+[mcp_servers.beatapi]
+url = "https://beatapi.io/mcp"
+bearer_token_env_var = "BEATAPI_API_KEY"
+```
+
+### VS Code / GitHub Copilot (`.vscode/mcp.json`)
+
+```json
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "beatapi_api_key",
+      "description": "BeatAPI API Key",
+      "password": true
+    }
+  ],
+  "servers": {
+    "beatapi": {
+      "type": "http",
+      "url": "https://beatapi.io/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:beatapi_api_key}"
+      }
+    }
+  }
+}
+```
+
+### Gemini CLI (`~/.gemini/settings.json`)
+
+```json
+{
+  "mcpServers": {
+    "beatapi": {
+      "httpUrl": "https://beatapi.io/mcp",
+      "headers": {
+        "Authorization": "Bearer sk-YOUR-BEATAPI-KEY"
+      }
+    }
+  }
+}
+```
+
+### OpenCode (`opencode.json`)
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "beatapi": {
+        "type": "remote",
+        "url": "https://beatapi.io/mcp",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:BEATAPI_API_KEY}"
+        }
+      }
+    }
+  }
+}
+```
+
+> Setup guides for **Antigravity**, **Hermes**, **WorkBuddy**, **Doubao Work**, and **QwenWork** are available at [docs.beatapi.io/integrations/mcp](https://docs.beatapi.io/integrations/mcp).
+
+---
+
+## Verify Your Connection for `$0`
+
+Paste this prompt into your AI client after connecting — discovery and price inspection are completely free:
+
+> List the BeatAPI tools you can see. Then search BeatAPI for Xiaohongshu note search, check the required inputs and single-call price, and stop before running a paid call.
+
+### Example Prompts
+
+- **Social Research:** *"Use BeatAPI to search Xiaohongshu notes about 'portable espresso maker'. Tell me the price for 1 page first. After I confirm, fetch 1 page and summarize the top 5 user complaints with note links."*
+- **SEO Audit:** *"Use BeatAPI to check the SEO domain overview and top pages for `redis.io`, and present the findings in a table."*
+- **Verified Web Research:** *"Use `web_search` and `web_read` to compare current pricing tiers and list the official URLs you actually read."*
+- **Media Generation:** *"Search BeatAPI for Nano Banana 3 (`nano-banana-3-beta`) or HappyWan (`happywan`), show me the required inputs and single-run price, and wait for my approval before generating."*
+
+---
+
+## Cost Control & Safety
+
+- **Zero-cost discovery:** `capabilities_search` and `capabilities_inspect` always cost `$0`.
+- **Automatic refunds:** Failed or moderated calls cost `$0`.
+- **Idempotency protection:** Pass `idempotency_key` on `capabilities_run` and `web_research` so retries never double-charge.
+- **1-hour free full-result retrieval:** Large social/web payloads return a 10-item preview first to save context tokens; retrieve the full saved result within 1 hour for `$0`.
+- **Per-client key revocation:** Create one API key per AI client in [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys) to isolate spend and revoke access anytime.
+
+---
+
+## BeatAPI Official Ecosystem
+
+| Repository / Resource | Purpose |
+| --- | --- |
+| **[beatapi.io](https://beatapi.io)** | BeatAPI platform — unified API for AI Models, Social Data, SEO Data & Web Search |
+| **[docs.beatapi.io/integrations/mcp](https://docs.beatapi.io/integrations/mcp)** | Complete MCP client setup, troubleshooting, and Capabilities API docs |
+| **[BeatAPI/beatapi-agent-plugin](https://github.com/BeatAPI/beatapi-agent-plugin)** | Cross-host Agent plugin (Codex, Cursor, Claude, Grok) with local stdio MCP & skills |
+| **[BeatAPI/beatapi-cli](https://github.com/BeatAPI/beatapi-cli)** | Official CLI & TypeScript SDK (`beatapi`) for terminal workflows and local file uploads |
+| **[BeatAPI/beatapi-skill](https://github.com/BeatAPI/beatapi-skill)** | Official Agent Skill (`https://beatapi.io/SKILL.md`) for cloud chat clients |
+| **[BeatAPI/happywan-mcp](https://github.com/BeatAPI/happywan-mcp)** | Dedicated MCP server for HappyWan (Black Falcon) 4–45s 1080p video |
+| **[BeatAPI/nano-banana-3-mcp](https://github.com/BeatAPI/nano-banana-3-mcp)** | Dedicated MCP server for Nano Banana 3 Beta 1K–8K image generation & layers |
+| **[BeatAPI/seedance-3-mcp](https://github.com/BeatAPI/seedance-3-mcp)** | Dedicated MCP server for Seedance 3 / live Seedance 2.5 video |
+| **[BeatAPI/kling-5-mcp](https://github.com/BeatAPI/kling-5-mcp)** | Dedicated MCP server for Kling 5 / live Kling v4 video |
+| **[BeatAPI/minimax-h4-mcp](https://github.com/BeatAPI/minimax-h4-mcp)** | Dedicated MCP server for MiniMax H4 / live MiniMax H3 video |
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).

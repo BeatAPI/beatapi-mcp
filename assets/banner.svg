@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="BeatAPI Official Hosted MCP Server">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070d1f"/>
+      <stop offset="55%" stop-color="#0d1b3d"/>
+      <stop offset="100%" stop-color="#122c6b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <circle cx="1040" cy="70" r="170" fill="#1d4ed8" opacity="0.18"/>
+  <circle cx="160" cy="280" r="140" fill="#0ea5e9" opacity="0.12"/>
+  <rect x="64" y="54" width="236" height="32" rx="16" fill="#1e3a8a" stroke="#60a5fa" stroke-opacity="0.45"/>
+  <text x="182" y="75" text-anchor="middle" fill="#bfdbfe" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="600" letter-spacing="0.8">OFFICIAL HOSTED MCP SERVER</text>
+  <text x="64" y="148" fill="#ffffff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="52" font-weight="800">BeatAPI MCP</text>
+  <text x="64" y="194" fill="#cbd5e1" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="22" font-weight="500">One Streamable HTTP endpoint for 70+ AI Models, Social Data, SEO Data &amp; Live Web Search</text>
+  <rect x="64" y="226" width="320" height="44" rx="10" fill="#1258ff"/>
+  <text x="224" y="254" text-anchor="middle" fill="#ffffff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="18" font-weight="700">https://beatapi.io/mcp</text>
+  <rect x="400" y="226" width="205" height="44" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="502" y="254" text-anchor="middle" fill="#93c5fd" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="600">7 Hosted Tools · $0 Search</text>
+  <rect x="621" y="226" width="246" height="44" rx="10" fill="#0f172a" stroke="#334155"/>
+  <text x="744" y="254" text-anchor="middle" fill="#86efac" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="15" font-weight="600">Zero Local Install Required</text>
+  <rect x="64" y="294" width="1072" height="4" rx="2" fill="url(#accent)" opacity="0.85"/>
+</svg>

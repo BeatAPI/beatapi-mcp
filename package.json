@@ -1,0 +1,16 @@
+{
+  "name": "beatapi-mcp-manifest",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official hosted MCP manifest, client setup templates, and verification suite for BeatAPI (https://beatapi.io/mcp).",
+  "scripts": {
+    "test": "node scripts/verify-manifest.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BeatAPI/beatapi-mcp.git"
+  },
+  "homepage": "https://beatapi.io",
+  "license": "MIT"
+}
