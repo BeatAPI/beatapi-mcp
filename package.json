@@ -1,16 +1,56 @@
 {
-  "name": "beatapi-mcp-manifest",
-  "version": "3.0.0",
-  "private": true,
+  "name": "@beatapi/mcp",
+  "version": "3.1.0",
+  "description": "Official BeatAPI MCP server (stdio, Streamable HTTP & hosted https://beatapi.io/mcp): 70+ AI models, social media & SEO data, and live web search/read/map/research.",
+  "license": "MIT",
+  "author": "BeatAPI",
   "type": "module",
-  "description": "Official hosted MCP manifest, client setup templates, and verification suite for BeatAPI (https://beatapi.io/mcp).",
-  "scripts": {
-    "test": "node scripts/verify-manifest.mjs"
+  "mcpName": "io.github.BeatAPI/beatapi-mcp",
+  "engines": {
+    "node": ">=20"
   },
+  "bin": {
+    "beatapi-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "server.json",
+    "mcp.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && cp src/tools-manifest.json dist/tools-manifest.json && chmod +x dist/index.js",
+    "test": "npm run build && node scripts/verify-manifest.mjs && node --test tests/*.test.mjs",
+    "start": "node dist/index.js",
+    "start:http": "node dist/index.js --http"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "~5.8.3"
+  },
+  "keywords": [
+    "beatapi",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-models",
+    "social-data",
+    "seo-data",
+    "web-search",
+    "web-research",
+    "streamable-http"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/BeatAPI/beatapi-mcp.git"
   },
-  "homepage": "https://beatapi.io",
-  "license": "MIT"
+  "homepage": "https://beatapi.io/mcp",
+  "bugs": {
+    "url": "https://github.com/BeatAPI/beatapi-mcp/issues"
+  }
 }

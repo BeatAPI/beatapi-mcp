@@ -7,6 +7,8 @@
 > **Connect Claude Code, Codex, Cursor, Gemini CLI, Antigravity, OpenCode, VS Code, or any Streamable HTTP MCP client to [`https://beatapi.io/mcp`](https://beatapi.io/mcp) in 30 seconds** — zero local install required. One API key unlocks **70+ text, image, video, and music AI models**, **social media data** (Xiaohongshu, Douyin, TikTok, Bilibili, Weibo, X, Instagram, YouTube), **SEO data**, and **live web search, reading, site mapping, and deep research**.
 
 [![CI](https://github.com/BeatAPI/beatapi-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/BeatAPI/beatapi-mcp/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/@beatapi/mcp?style=flat-square&color=1258ff)](https://www.npmjs.com/package/@beatapi/mcp)
+[![Release](https://img.shields.io/github/v/release/BeatAPI/beatapi-mcp?style=flat-square&color=22c55e)](https://github.com/BeatAPI/beatapi-mcp/releases)
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-io.github.BeatAPI%2Fbeatapi--mcp-6366f1?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.BeatAPI%2Fbeatapi-mcp)
 [![Hosted MCP](https://img.shields.io/badge/Hosted%20MCP-beatapi.io%2Fmcp-1258ff?style=flat-square)](https://beatapi.io/mcp)
 [![Docs](https://img.shields.io/badge/Setup%20Guide-docs.beatapi.io-0ea5e9?style=flat-square)](https://docs.beatapi.io/integrations/mcp)
@@ -46,12 +48,40 @@ flowchart LR
 
 ---
 
-## Quick Start (30 Seconds, Zero Local Install)
+## Quick Start (Hosted HTTP or Local stdio `npx`)
+
+### Option A — Hosted Streamable HTTP (Zero Local Install)
 
 Every Streamable HTTP MCP client needs only two values:
 
 - **Server URL:** `https://beatapi.io/mcp`
 - **Authorization Header:** `Authorization: Bearer sk-YOUR-BEATAPI-KEY` (create one at [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys))
+
+### Option B — Local stdio / Docker (`@beatapi/mcp`)
+
+For stdio-only clients (Claude Desktop, Glama, local sandboxes) or self-hosted Streamable HTTP (`--http`):
+
+```json
+{
+  "mcpServers": {
+    "beatapi": {
+      "command": "npx",
+      "args": ["-y", "@beatapi/mcp"],
+      "env": {
+        "BEATAPI_API_KEY": "sk-YOUR-BEATAPI-KEY"
+      }
+    }
+  }
+}
+```
+
+```bash
+# Run over stdio (boots cleanly with no key for inspection)
+npx -y @beatapi/mcp
+
+# Or run a local Streamable HTTP server on :8000/mcp
+npx -y @beatapi/mcp --http
+```
 
 ### Claude Code
 

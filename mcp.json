@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "beatapi": {
+      "command": "npx",
+      "args": ["-y", "@beatapi/mcp"],
+      "env": {
+        "BEATAPI_API_KEY": "sk-your-beatapi-key"
+      }
+    }
+  }
+}

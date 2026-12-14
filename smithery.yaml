@@ -1,0 +1,20 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      apiKey:
+        type: string
+        title: BeatAPI API Key
+        description: Your BeatAPI API key from https://beatapi.io/dashboard/apikeys
+        format: password
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["dist/index.js"],
+      env: {
+        ...(config.apiKey ? { BEATAPI_API_KEY: config.apiKey } : {})
+      }
+    })
+  exampleConfig:
+    apiKey: "sk-your-beatapi-key"
