@@ -12,6 +12,8 @@
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-io.github.BeatAPI%2Fbeatapi--mcp-6366f1?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.BeatAPI%2Fbeatapi-mcp)
 [![Hosted MCP](https://img.shields.io/badge/Hosted%20MCP-beatapi.io%2Fmcp-1258ff?style=flat-square)](https://beatapi.io/mcp)
 [![Docs](https://img.shields.io/badge/Setup%20Guide-docs.beatapi.io-0ea5e9?style=flat-square)](https://docs.beatapi.io/integrations/mcp)
+[![Try AI Image Suite on RapidAPI](https://img.shields.io/badge/Try%20on%20RapidAPI-AI%20Image%20Suite-0055DA?style=flat-square)](https://rapidapi.com/kh844257437/api/ai-image-generator-editor-api-nano-banana-3-flux-mj)
+[![Try AI Video Suite on RapidAPI](https://img.shields.io/badge/Try%20on%20RapidAPI-AI%20Video%20Suite-0055DA?style=flat-square)](https://rapidapi.com/kh844257437/api/ai-video-generator-api-seedance-2-5-veo-3-1-kling-4-5)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
 - **Official Website:** [beatapi.io](https://beatapi.io)
@@ -217,6 +219,14 @@ Paste this prompt into your AI client after connecting — discovery and price i
 | **[BeatAPI/minimax-h4-mcp](https://github.com/BeatAPI/minimax-h4-mcp)** | Dedicated MCP server for MiniMax H4 / live MiniMax H3 video |
 
 ---
+
+## Also Available On
+
+[![Try AI Image Suite on RapidAPI](https://img.shields.io/badge/Try%20on%20RapidAPI-AI%20Image%20Suite-0055DA?style=flat-square)](https://rapidapi.com/kh844257437/api/ai-image-generator-editor-api-nano-banana-3-flux-mj) [![Try AI Video Suite on RapidAPI](https://img.shields.io/badge/Try%20on%20RapidAPI-AI%20Video%20Suite-0055DA?style=flat-square)](https://rapidapi.com/kh844257437/api/ai-video-generator-api-seedance-2-5-veo-3-1-kling-4-5)
+
+- **RapidAPI Hub (AI Image Suite):** [AI Image Generator & Editor API on RapidAPI](https://rapidapi.com/kh844257437/api/ai-image-generator-editor-api-nano-banana-3-flux-mj) — official BeatAPI access channel on RapidAPI Hub
+- **RapidAPI Hub (AI Video Suite):** [AI Video Generator API on RapidAPI](https://rapidapi.com/kh844257437/api/ai-video-generator-api-seedance-2-5-veo-3-1-kling-4-5) — official BeatAPI access channel on RapidAPI Hub
+- **RapidAPI Hub (Veo 3.1):** [Veo 3.1 API on RapidAPI](https://rapidapi.com/kh844257437/api/veo-3-1-api-ai-text-image-to-video-8s-native-audio) — official BeatAPI access channel on RapidAPI Hub
 
 ## License
 
