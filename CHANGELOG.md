@@ -2,6 +2,14 @@
 
 All notable changes to `BeatAPI/beatapi-mcp` (`@beatapi/mcp`) are documented in this file.
 
+## [3.2.0] - 2026-12-21
+
+### Changed
+- Synced embedded `src/tools-manifest.json` verbatim with BeatAPI's hosted MCP v3 specification: removed stale `70+` model copy, led with flagship multimodal video/image/audio models (Muse Video 2, Seedance 2.6, Kling 4.5, Nano Banana 3, Midjourney V9, GPT Image 2, Audio/TTS) and frontier LLMs (Claude, GPT, Gemini, DeepSeek), added the 4 agent guardrails to `capabilities_inspect` / `capabilities_run` (verify model version & price, read `x-beatapi-rules` for required fields like `prompt`, reuse identical `idempotency_key` + body on retries, poll async status via `data.poll_after_seconds` and read `data.output.media[].url`), and expanded `web_search.language` to accept region tags (e.g. `zh-cn`).
+- Updated `SERVER_VERSION` to `3.2.0` and synced `SERVER_INSTRUCTIONS` with the hosted `initialize` instructions.
+- Hardened upstream tool-result passthrough in `src/server.ts` so remote `isError: true` (including HTTP 200 terminal async failures such as `status=failed`), `structuredContent`, and non-2xx error states are preserved losslessly over stdio and Streamable HTTP.
+- Updated `README.md`, `server.json`, `package.json`, and `assets/banner.svg` with multimodal + frontier LLM positioning and minimal setup snippets for Claude Code, Codex CLI, Cursor, Cline, OpenCode, Hermes, OpenClaw, Gemini CLI, and VS Code.
+
 ## [3.1.0] - 2026-12-14
 
 ### Added

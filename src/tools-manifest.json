@@ -11,18 +11,18 @@
         "idempotentHint": true,
         "openWorldHint": true
       },
-      "description": "Start here for anything BeatAPI does: social media data (小红书 Xiaohongshu, 抖音 Douyin, TikTok, B站 Bilibili, 微博 Weibo, X, Instagram, YouTube and more), text, image, video and decision (JEV) models, web search and media workflows. Free. Write query as the user would say it, platform + action, in Chinese or English: \"小红书 搜索笔记\", \"抖音 用户作品\", \"tiktok user profile\", \"video model\", \"文本模型\". Only a platform name returns an overview (groups by function); an empty query returns the catalogue map. Results are short cards (reference, summary, price, readiness, signature); understood shows which words counted, hints say how to rephrase. A specific query also names its pick in recommended: the top reference, why it matched and missing_inputs, the fields a run must carry. Every reply has next: the exact tool call to make next. Copy it and fill the <placeholders>; copy references exactly, never invent one.",
+      "description": "Start here for anything BeatAPI does: flagship multi-modal video, image, audio/TTS, and text models (Muse Video 2, Seedance 2.6, Kling 4.5, Nano Banana 3, Midjourney V9, GPT Image 2, Audio/TTS models, Claude, GPT, Gemini, DeepSeek), decision (JEV) models, social media and SEO data APIs (小红书 Xiaohongshu, 抖音 Douyin, TikTok, B站 Bilibili, 微博 Weibo, X, Instagram, YouTube and more), web search, and media workflows. Free. Write query as the user would say it (model name or platform + action, in English or Chinese): \"Muse Video 2\", \"Nano Banana 3\", \"Seedance 2.6\", \"小红书 搜索笔记\", \"tiktok user profile\". Only a platform name returns an overview (groups by function); an empty query returns the catalogue map. Results are short cards (reference, summary, price, readiness, signature); understood shows which words counted, hints say how to rephrase. A specific query also names its pick in recommended: the top reference, why it matched and missing_inputs, the fields a run must carry. Every reply has next: the exact tool call to make next. Copy it and fill the <placeholders>; copy references exactly, never invent one.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "query": {
             "type": "string",
-            "description": "What the user wants, as platform + action in their own words, Chinese or English: \"小红书 搜索笔记\", \"B站 视频评论\", \"instagram user posts\", \"image model\", \"决策\". Only a platform name (\"小红书\") returns an overview; leave it empty for the catalogue map."
+            "description": "What the user wants — model name or platform + action in English or Chinese: \"Muse Video 2\", \"Nano Banana 3\", \"小红书 搜索笔记\", \"instagram user posts\", \"决策\". Only a platform name (\"小红书\") returns an overview; leave it empty for the catalogue map."
           },
           "kind": {
             "type": "string",
             "enum": ["model", "data", "workflow"],
-            "description": "Optional filter. model: text, image, video and decision models. data: social media and web data. workflow: multi-step media jobs."
+            "description": "Optional filter. model: video, image, audio/TTS, text and decision models. data: social media, SEO and web data. workflow: multi-step media jobs."
           },
           "platform": {
             "type": "string",
@@ -62,7 +62,7 @@
         "idempotentHint": true,
         "openWorldHint": true
       },
-      "description": "Read one capability's contract before running it. Free. Returns input_schema (required fields, types, limits), pricing, execution.mode (sync answers in the reply, async returns a task), readiness and next: a ready capabilities_run call with a <placeholder> for each required input. readiness ready: input, output and price are published. runnable: it runs, but the output shape is not published, so read what you need from the result. listed: it cannot run through capabilities_run (next says why); search for an alternative. A guessed or misspelled reference returns 404 with suggestions, the closest real references.",
+      "description": "Read one capability's contract before running it. Free. Always verify the exact model version and pricing before spending credits, and read both input_schema and x-beatapi-rules to include every required field (such as prompt) even if omitted from an example template. Returns input_schema (required fields, types, limits), pricing, execution.mode (sync answers in the reply, async returns a task), readiness and next: a ready capabilities_run call with a <placeholder> for each required input. readiness ready: input, output and price are published. runnable: it runs, but the output shape is not published, so read what you need from the result. listed: it cannot run through capabilities_run (next says why); search for an alternative. A guessed or misspelled reference returns 404 with suggestions, the closest real references.",
       "inputSchema": {
         "type": "object",
         "required": ["reference"],
@@ -83,7 +83,7 @@
         "idempotentHint": false,
         "openWorldHint": true
       },
-      "description": "Run a capability with the caller's API key; it spends balance at the inspected price, so start small. Copy next from capabilities_inspect and fill the placeholders. operation start (default): input follows the inspected input_schema; a missing required field is refused with 400 naming it. Sync kinds (social and web data, text models, JEV) return the result, with usage (billing_unit, quantity, price_usd) saying what it cost; async kinds (image, video, workflows, data:web.research) return a task id: poll operation status with task_id as next says until succeeded or failed, waiting the task's poll_after_seconds between calls; typical_seconds, when present, is how long that model recently took (p50, p90). Data results come as a preview: the result's list is in items (first max_items elements, trimmed) and items_path says where it sits; get the rest free within 1 hour with operation result and request_id, optionally with fields such as [\"items[].title\"]. Text model: {\"reference\":\"model:<id>\",\"input\":{\"input\":\"<prompt>\"}} returns output_text. JEV: {\"reference\":\"model:jev-1.13\",\"input\":{\"state\":\"...\",\"questions\":{...}}}; put every option in one call.",
+      "description": "Run a capability with the caller's API key; it spends balance at the inspected price, so verify the exact model version and price first and start small. Copy next from capabilities_inspect, read x-beatapi-rules, and fill every required input field (such as prompt). operation start (default): input follows the inspected input_schema; a missing required field is refused with 400 naming it. When retrying a start, reuse the exact same top-level idempotency_key and identical request body to avoid double charges. Sync kinds (social/SEO/web data, text models, JEV) return the result with usage (billing_unit, quantity, price_usd). Async kinds (video, image, audio/TTS, workflows, data:web.research) return a task: poll operation status using the same reference and data.id as task_id (following next), waiting data.poll_after_seconds between calls until succeeded or failed (terminal failures set isError: true); typical_seconds, when present, shows recent p50/p90 runtime. On succeeded media tasks, read output URLs from data.output.media[].url. Data results come as a preview: the result's list is in items (first max_items elements, trimmed) and items_path says where it sits; get the rest free within 1 hour with operation result and request_id, optionally with fields such as [\"items[].title\"]. Text model: {\"reference\":\"model:<id>\",\"input\":{\"input\":\"<prompt>\"}} returns output_text. JEV: {\"reference\":\"model:jev-1.13\",\"input\":{\"state\":\"...\",\"questions\":{...}}}; put every option in one call.",
       "inputSchema": {
         "type": "object",
         "required": ["reference"],
@@ -130,7 +130,7 @@
           "idempotency_key": {
             "type": "string",
             "maxLength": 255,
-            "description": "A unique key per task, sent here as a top-level argument (not inside input). Reuse it only to retry the same start, so the retry does not run or charge twice."
+            "description": "A unique key per task, sent here as a top-level argument (not inside input). Reuse the same key with the identical request body only to retry the same start, so the retry does not run or charge twice."
           }
         }
       }
@@ -194,8 +194,9 @@
           },
           "language": {
             "type": "string",
-            "pattern": "^[a-z]{2}$",
-            "description": "Two-letter language code, such as en or zh."
+            "maxLength": 5,
+            "pattern": "^[A-Za-z]{2}(-[A-Za-z]{2})?$",
+            "description": "Language code, two letters with an optional two-letter region, such as en, zh or zh-cn. Case does not matter."
           }
         }
       }

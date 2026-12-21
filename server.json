@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.BeatAPI/beatapi-mcp",
-  "title": "BeatAPI MCP — AI Models, Social Data, SEO & Web Search",
-  "description": "Hosted & stdio MCP for BeatAPI: 70+ AI models, social & SEO data (XHS/Douyin/X/YT) & web search.",
+  "title": "BeatAPI MCP — Multimodal AI, LLMs, Social/SEO Data & Web Search",
+  "description": "Multimodal video/image/audio (Muse/Seedance/Kling/Nano Banana/MJ), LLMs, social/SEO & web search.",
   "websiteUrl": "https://beatapi.io",
   "icons": [
     {
@@ -20,7 +20,7 @@
     "url": "https://github.com/BeatAPI/beatapi-mcp",
     "source": "github"
   },
-  "version": "3.1.0",
+  "version": "3.2.0",
   "remotes": [
     {
       "type": "streamable-http",
@@ -39,7 +39,7 @@
     {
       "registryType": "npm",
       "identifier": "@beatapi/mcp",
-      "version": "3.1.0",
+      "version": "3.2.0",
       "transport": {
         "type": "stdio"
       },
