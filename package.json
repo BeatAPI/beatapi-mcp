@@ -1,7 +1,7 @@
 {
   "name": "@beatapi/mcp",
-  "version": "3.1.0",
-  "description": "Official BeatAPI MCP server (stdio, Streamable HTTP & hosted https://beatapi.io/mcp): 70+ AI models, social media & SEO data, and live web search/read/map/research.",
+  "version": "3.2.0",
+  "description": "Official BeatAPI MCP server (stdio, Streamable HTTP & hosted https://beatapi.io/mcp): multimodal video/image/audio models (Muse Video 2, Seedance 2.6, Kling 4.5, Nano Banana 3, Midjourney V9, GPT Image 2), frontier LLMs (Claude, GPT, Gemini, DeepSeek), social & SEO data, and live web search/read/map/research.",
   "license": "MIT",
   "author": "BeatAPI",
   "type": "module",

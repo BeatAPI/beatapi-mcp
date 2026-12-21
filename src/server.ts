@@ -4,11 +4,11 @@ import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { CallToolRequestSchema, ListToolsRequestSchema, type Tool } from '@modelcontextprotocol/sdk/types.js';
 
 export const SERVER_NAME = 'beatapi-mcp';
-export const SERVER_VERSION = '3.1.0';
+export const SERVER_VERSION = '3.2.0';
 export const DEFAULT_MCP_URL = 'https://beatapi.io/mcp';
 
-const SERVER_INSTRUCTIONS =
-  'BeatAPI provides seven tools. Use capabilities_search, capabilities_inspect, and capabilities_run to discover, inspect, and run 70+ AI models, social and SEO data APIs, and workflows. Use web_search, web_read, web_map, and web_research for direct web access. All live tool calls require BEATAPI_API_KEY (create one at https://beatapi.io/dashboard/apikeys).';
+export const SERVER_INSTRUCTIONS =
+  'BeatAPI provides seven tools under one API key. Use capabilities_search, capabilities_inspect, and capabilities_run to discover, inspect, and run flagship multi-modal video, image, audio/TTS, and text models (Muse Video 2, Seedance 2.6, Kling 4.5, Nano Banana 3, Midjourney V9, GPT Image 2, Audio/TTS models, Claude, GPT, Gemini, DeepSeek), plus social and SEO data APIs and workflows. Always inspect before running to verify exact model version, price, and x-beatapi-rules. Use web_search, web_read, web_map, and web_research for direct web access. All live tool calls require BEATAPI_API_KEY (create one at https://beatapi.io/dashboard/apikeys).';
 
 interface ToolsManifest {
   version: string;
@@ -133,10 +133,14 @@ export function createBeatApiMcpServer(options: CreateServerOptions = {}): Serve
         | undefined;
 
       if (result && Array.isArray(result.content)) {
+        const structuredContent =
+          result.structuredContent && typeof result.structuredContent === 'object' && !Array.isArray(result.structuredContent)
+            ? result.structuredContent
+            : undefined;
         return {
           content: result.content,
-          ...(result.structuredContent ? { structuredContent: result.structuredContent } : {}),
-          ...(result.isError ? { isError: true } : {}),
+          ...(structuredContent ? { structuredContent } : {}),
+          ...(result.isError || !response.ok ? { isError: true } : {}),
         };
       }
 
