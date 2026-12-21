@@ -27,7 +27,7 @@
     "start:http": "node dist/index.js --http"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.25.0"
+    "@modelcontextprotocol/sdk": "^1.32.3"
   },
   "devDependencies": {
     "@types/node": "^22.15.0",
