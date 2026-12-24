@@ -11,13 +11,13 @@
 [![Release](https://img.shields.io/github/v/release/BeatAPI/beatapi-mcp?style=flat-square&color=22c55e)](https://github.com/BeatAPI/beatapi-mcp/releases)
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-io.github.BeatAPI%2Fbeatapi--mcp-6366f1?style=flat-square)](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.BeatAPI%2Fbeatapi-mcp)
 [![Hosted MCP](https://img.shields.io/badge/Hosted%20MCP-beatapi.io%2Fmcp-1258ff?style=flat-square)](https://beatapi.io/mcp)
-[![Docs](https://img.shields.io/badge/Setup%20Guide-docs.beatapi.io-0ea5e9?style=flat-square)](https://docs.beatapi.io/integrations/mcp)
+[![Docs](https://img.shields.io/badge/Setup%20Guide-docs.beatapi.io-0ea5e9?style=flat-square)](https://beatapi.io/docs/integrations/mcp)
 [![Try AI Image Suite on RapidAPI](https://img.shields.io/badge/Try%20on%20RapidAPI-AI%20Image%20Suite-0055DA?style=flat-square)](https://rapidapi.com/kh844257437/api/ai-image-generator-editor-api-nano-banana-3-flux-mj)
 [![Try AI Video Suite on RapidAPI](https://img.shields.io/badge/Try%20on%20RapidAPI-AI%20Video%20Suite-0055DA?style=flat-square)](https://rapidapi.com/kh844257437/api/ai-video-generator-api-seedance-2-5-veo-3-1-kling-4-5)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
 - **Official Website:** [beatapi.io](https://beatapi.io)
-- **Full MCP Setup Guide:** [docs.beatapi.io/integrations/mcp](https://docs.beatapi.io/integrations/mcp)
+- **Full MCP Setup Guide:** [docs.beatapi.io/integrations/mcp](https://beatapi.io/docs/integrations/mcp)
 - **Model Catalogue & Live Pricing:** [beatapi.io/models](https://beatapi.io/models) · [beatapi.io/pricing](https://beatapi.io/pricing)
 - **Create an API Key:** [beatapi.io/dashboard/apikeys](https://beatapi.io/dashboard/apikeys)
 
@@ -218,7 +218,7 @@ Add BeatAPI in OpenClaw's MCP settings with `https://beatapi.io/mcp` and `Author
 }
 ```
 
-> Full client setup guides (including **Antigravity**, **OpenClaw**, **Cline**, and **Hermes**) are at [docs.beatapi.io/integrations/mcp](https://docs.beatapi.io/integrations/mcp).
+> Full client setup guides (including **Antigravity**, **OpenClaw**, **Cline**, and **Hermes**) are at [docs.beatapi.io/integrations/mcp](https://beatapi.io/docs/integrations/mcp).
 
 ---
 
@@ -252,7 +252,7 @@ Paste this prompt into your AI client after connecting — discovery and price i
 | Repository / Resource | Purpose |
 | --- | --- |
 | **[beatapi.io](https://beatapi.io)** | BeatAPI platform — unified API for AI Models, Social Data, SEO Data & Web Search |
-| **[docs.beatapi.io/integrations/mcp](https://docs.beatapi.io/integrations/mcp)** | Complete MCP client setup, troubleshooting, and Capabilities API docs |
+| **[docs.beatapi.io/integrations/mcp](https://beatapi.io/docs/integrations/mcp)** | Complete MCP client setup, troubleshooting, and Capabilities API docs |
 | **[BeatAPI/beatapi-agent-plugin](https://github.com/BeatAPI/beatapi-agent-plugin)** | Cross-host Agent plugin (Codex, Cursor, Claude, Grok) with local stdio MCP & skills |
 | **[BeatAPI/beatapi-cli](https://github.com/BeatAPI/beatapi-cli)** | Official CLI & TypeScript SDK (`beatapi`) for terminal workflows and local file uploads |
 | **[BeatAPI/beatapi-skill](https://github.com/BeatAPI/beatapi-skill)** | Official Agent Skill (`https://beatapi.io/SKILL.md`) for cloud chat clients |
